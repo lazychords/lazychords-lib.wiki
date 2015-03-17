@@ -39,6 +39,9 @@ for(unsigned i = 0;i < Pitch::maxId(); i++){
     cout<<p<<endl;
 }
 ```
+### Random generation
+
+We finally provide a way to generate a random instance of each structure we provide, through the function **randomInstance**
 
 ## Pitch
 
@@ -53,3 +56,14 @@ We overload the common mathematical operators to allow more intuitive manipulati
 ### Comparison
 
 We also provide some equality operator to test if two pitches are equal.
+
+## Note Structure
+
+It adds a temporal dimension to the pitch structure, ie a duration. This duration is measured as a fraction of a beat. A note can also be a rest.
+Overall, the interface of this structure is very similar to the Pitch structure, except that we can test whether this note is a rest or not.
+
+## Figure Structure
+
+A musical figure is a set of notes that form a coherent progression. Intuitively this notes can be accompanied with the same chord.
+Internally, it is represented as a vector of notes, with some overloading of the function to make the name of the functions more intuitive (push_back -> addNote)
+In addition, each note has a weight that corresponds to its importance in the progression
