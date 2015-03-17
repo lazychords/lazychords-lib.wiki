@@ -40,3 +40,16 @@ for(unsigned i = 0;i < Pitch::maxId(); i++){
 }
 ```
 
+## Pitch
+
+This class represents the height of a note. The octave is not taken into account, since for harmonic consideration it has usually a negligible importance (it is enforced by the tessitura of the instrument playing it). We also make the representation independent of the mode and the tonality, and we do not distinguish flats and sharps. 
+Hence, a pitch can be represented by an integer that indicates the number of semi-tones between itself and the base note, which by convention is a C.
+For instance, a C will be denoted by 0, a C sharp (and a D flat) by 1, a D by 2, and so on until 11 which represents a B.
+
+### Arithmetic
+
+We overload the common mathematical operators to allow more intuitive manipulation of the object. Adding an integer to a Pitch adds the corresponding number of semi-tones to it (modulo the size of the scale). Hence, adding 2 to a C gives a D, and adding 1 to a B gives a C.
+
+### Comparison
+
+We also provide some equality operator to test if two pitches are equal.
