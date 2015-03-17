@@ -64,6 +64,6 @@ Overall, the interface of this structure is very similar to the Pitch structure,
 
 ## Figure Structure
 
-A musical figure is a set of notes that form a coherent progression. Intuitively this notes can be accompanied with the same chord.
+A musical figure is a set of notes that form a coherent progression. Intuitively these notes can be accompanied with the same chord.
 Internally, it is represented as a vector of notes, with some overloading of the function to make the name of the functions more intuitive (push_back -> addNote)
-In addition, each note has a weight that corresponds to its importance in the progression
+In addition, each note has a weight that corresponds to its importance in the progression.
