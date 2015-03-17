@@ -15,6 +15,10 @@ The destructor is also defined, in the same way.
 
 All the structures shall implement a **save** and **load** function. This functions are used to save the structure in a stream, but not necessarily in a human-readable format.
 
+### Printing facilities
+
+The stream operators are also usually overloaded. They allow pretty printing of the structures, so that you can print what's going on. We also provide a **fromStream** function, that allows to reconstruct the object from its printed version.
+
 ### Debugging facilities
 
 All the structures shall implement a **check** function, that performs some internal check on the structure to make sure that all its invariants are preserved. This function returns a bool, and is intended to be used in an assertion where appropriate, so that in release mode, this checking can be disabled. Please note that such a function may write debug info to stderr to tell what's going wrong.
@@ -24,3 +28,15 @@ For example, if you want to test the validity of a pitch object:
 Pitch p;
 assert(p.check());
 ```
+### Iterating facilities
+
+When appropriate, the structures implement an id mechanism. The idea is to provide a uniform mechanism to iterate over all the possible elements. For instance, if the class represent a chord, it should be easy to iterate over all the possible chords that we can represent.
+
+For example, if you want to print all the possible pitches, you can do:
+```
+for(unsigned i = 0;i < Pitch::maxId(); i++){
+    Pitch p = Pitch::fromId(i);
+    cout<<p<<endl;
+}
+```
+
