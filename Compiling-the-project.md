@@ -7,7 +7,9 @@ You will need a c++11 compiler with make command, Cmake, and the boost framework
 
 ##C++11 compiler
 
-We are all using g++ on this project, however, there should be no issues with other compilers (such as clang). If you do encounter issues, please tell us. The goal of this part is to have a working c++11 compiler and a make command. If you already have those installed and you know how to use them on your system, you can skip this part.
+We are all using g++ on this project and we will give the installation process for g++, however, there should be no issues with other compilers (such as clang). If you do encounter issues, please tell us. 
+
+The goal of this part is to have a working c++11 compiler and a make command. If you already have those installed and you know how to use them on your system, you can skip this part.
 
 ###On Windows systems
 
