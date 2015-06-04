@@ -24,7 +24,7 @@ First, test your compiler from the IDE and try to compile the following program 
 
 If it fails, please refer to Codeblocks documentation because you have had an installation issue. If not, proceeed to the next step.
 
-Add the bin folder (.../Codeblocks/Mingw/bin) of the compiler to your PATH.
+Add the folder .../Codeblocks/Mingw/bin to your PATH environment variable.
 
 Try out the make command ! To do so, create the a file into the folder of your hello world program and name it Makefile (with no extention). Then copy the following lines into it.
 
