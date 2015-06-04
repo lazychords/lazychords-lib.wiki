@@ -14,12 +14,12 @@ We are all using g++ on this project, however, there should be no issues with ot
 If you do not have an IDE installed and which to install one, I highly suggest downloading [Codeblocks](http://www.codeblocks.org/downloads/26#windows) and select the download with mingw which will install you the compiler (gcc for windows).
 
 First, test your compiler from the IDE and try to compile the following program in a file called hello.cpp
-`#include <iostream>`
-`int main()`
-`{`
-    `std::cout<<"Hello World";`
-    `return 0;`
-`}`
+    #include <iostream>
+    int main()
+    {
+        std::cout<<"Hello World";
+        return 0;
+    }
 
 If it fails, please refer to Codeblocks documentation because you have had an installation issue. If not, proceeed to the next step.
 
@@ -27,15 +27,15 @@ Add the bin folder (.../Codeblocks/Mingw/bin) of the compiler to your PATH.
 
 Try out the make command ! To do so, create the a file into the folder of your hello world program and name it Makefile (with no extention). Then copy the following lines into it.
 
-`hello : hello.cpp`
-    `g++ hello.cpp -o hello`
+    hello : hello.cpp
+        g++ hello.cpp -o hello
 
 Now, open a command window (progam called cmd), got to the folder (with the cd command) in which your Makefile and hello.cpp are and type `mingw32-make`. Then type `./hello.exe`. If it shows "Hello World", your are all set to continue !
 
 Possible problems : 
-1 mingw32-make is not a known command -> did you forget to add the bin folder to your PATH ?
-1 Can not find Makefile/hello.cpp -> Did you cd to the directory in which both the Makefile and hello.cpp are ?
-1 Other problems : please google your problem and then you might contact us
+* mingw32-make is not a known command -> did you forget to add the bin folder to your PATH ?
+* Can not find Makefile/hello.cpp -> Did you cd to the directory in which both the Makefile and hello.cpp are ?
+* Other problems : please google your problem and then you might contact us
 
 
 ###On Linux systems
