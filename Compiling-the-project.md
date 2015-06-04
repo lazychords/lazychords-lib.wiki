@@ -11,7 +11,7 @@ We are all using g++ on this project, however, there should be no issues with ot
 
 ###On Windows systems
 
-If you do not have an IDE installed and which to install one, I highly suggest downloading [Codeblocks](http://www.codeblocks.org/downloads/26#windows) and select the download with mingw which will install you the compiler (gcc for windows).
+If you do not have an IDE installed and which to install one, I highly suggest downloading and installing [Codeblocks](http://www.codeblocks.org/downloads/26#windows) and select the download with mingw which is the compiler (gcc for windows). 
 
 First, test your compiler from the IDE and try to compile the following program in a file called hello.cpp
 
