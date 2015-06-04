@@ -14,6 +14,7 @@ We are all using g++ on this project, however, there should be no issues with ot
 If you do not have an IDE installed and which to install one, I highly suggest downloading [Codeblocks](http://www.codeblocks.org/downloads/26#windows) and select the download with mingw which will install you the compiler (gcc for windows).
 
 First, test your compiler from the IDE and try to compile the following program in a file called hello.cpp
+
     #include <iostream>
     int main()
     {
@@ -35,7 +36,7 @@ Now, open a command window (progam called cmd), got to the folder (with the cd c
 Possible problems : 
 * mingw32-make is not a known command -> did you forget to add the bin folder to your PATH ?
 * Can not find Makefile/hello.cpp -> Did you cd to the directory in which both the Makefile and hello.cpp are ?
-* Other problems : please google your problem and then you might contact us
+* Other problems : please google your problem and then you can contact us
 
 
 ###On Linux systems
@@ -51,5 +52,5 @@ CMakefiles are like Makefiles but are simpler to write for complex projects. How
 The simplest way to use Cmake on windows is to use the GUI interface, to do so :
 
 1 Download Cmake [here](http://www.cmake.org/download/) and chose the correct download for your system.
-1 Install Cmake, this should be fairly straightforward
-1 Check that CMake works on your system
+2 Install Cmake, this should be fairly straightforward
+3 Check that CMake works on your system
