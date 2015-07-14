@@ -18,7 +18,7 @@ In order to have the least bugs possible, here is the order in which things shou
     If there is some algorithm you need to explain, or general performances choices that need to be explained, make sure you explain it in the structures part of the wiki. Then, do a first pass on the documentation to briefly explain what the functions/objects must do.
 Then, any member of the project can try to implement those functions. A person who contributes on a function must follow the following order.
 
-2.    Start by adding to the documentation that you will implement that function and push it on git.
+    2.    Start by adding to the documentation that you will implement that function and push it on git.
 2.    Code the function
 2.    Edit the documentation to make it precise
 
