@@ -22,7 +22,7 @@ Then, any member of the project can try to implement those functions. A person w
     2.    Code the function
     2.    Edit the documentation to make it precise
 
-1    Testing the feature
+1.    Testing the feature
 
     The person testing a function must not have coded the function and must test the function only by looking at the documentation (not the code). If any questions arise when writting the tests, send an email to the author of the function and ask for precisions in the documentation. Once the tests are written, add your name as the one who has tested this function. If some tests fails, check your tests (only using the documentation as a reference), and if they keep failing, do not do anything, the author of the function will notice and try to correct it. If he thinks there is an error in your tests, he will send you an email.
 
