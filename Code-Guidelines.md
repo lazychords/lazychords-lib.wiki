@@ -76,6 +76,6 @@ Please use this-> to access to members only if you have to : it makes your code 
 
 ##Floating numbers
 
-Try to avoid floating numbers where you can and prefer the Fraction class. Also, do not use floating number functions on integers. For example, do not do the following code : static_cast<unsigned>(std::pow(static_cast<double>(x), 4.0))
+Try to avoid floating numbers where you can and prefer the Fraction class. Also, do not use floating number functions on integers. For example, do not do the following code : `static_cast<unsigned>(std::pow(static_cast<double>(x), 4.0))`
 
 
