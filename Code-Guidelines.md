@@ -7,20 +7,23 @@ In order to have the least bugs possible, here is the order in which things shou
 
 1.    Creation of a new feature
 
-    If you want to create a new feature (audio input for example), please make sure you have discussed it on the mailing list and have presented what you wanted to do. Then, once your request has been approved my the code manager, you may move on. If you have any non-trivial algorithms or need to use external librairies, it is important you mention it.
+    If you want to create a new feature (audio input for example), please make sure you have discussed it on the mailing list and have presented what you wanted to do. If you have any non-trivial algorithms or need to use external librairies, it is important you mention it. Then, once your request has been approved my the code manager, you may move on. 
 
 1.    Public interface of the feature
 
-    You will need to suggest a public interface for your feature by providing the public interfaces of objects and functions through headers. Please focus on making it easy to use for the user of the feature and make it easily extendable. Of course, when having questions about the design choices, do not hesitate to ask the code manager. Before moving on to the next step, make sure you have the approval of the code manager.
+    You will need to suggest a public interface through headers for your feature. Add your name in the author of the headers of your feature. Please focus on making it easy to use for the user of the feature and make it easily extendable. Of course, when having questions about the design choices, do not hesitate to ask the code manager. Before moving on to the next step, make sure you have the approval of the code manager.
+
+1.    Giving guidelines for the people who code
+
+    You will need to provide guidelines/brief documentation of your classes/functions so that people can implement them.
 
 1.    Implementing the feature
 
-    If there is some algorithm you need to explain, or general performances choices that need to be explained, make sure you explain it in the structures part of the wiki. Then, do a first pass on the documentation to briefly explain what the functions/objects must do.
-Then, any member of the project can try to implement those functions. A person who contributes on a function must follow the following order.
+    Any member of the project can try to implement functions/classes of your feature. A person who contributes on a function must follow the following order.
 
     2.    Start by adding to the documentation that you will implement that function and push it on git.
     2.    Code the function
-    2.    Edit the documentation to make it precise
+    2.    Edit the documentation to make it precise. Push on git.
 
 1.    Testing the feature
 
@@ -29,6 +32,20 @@ Then, any member of the project can try to implement those functions. A person w
 
 ##Naming conventions
 ##Documentation conventions
+
+We use Doxygen to generate automatic documentation.
+It is important to have the following information in the documentation of all public functions :
+*    The author of the function (person who wrote the code)
+*    The person who tested the function
+*    A brief description of what the function does
+*    The conditions on the parameters
+*    The output
+*    The exceptions thrown
+
+Basicaly, the goal is to be able to get the preconditions and postconditions of any function just by reading the documentation. 
+
+There is an exception with the common functions (id, load/save, <</>>, ==/!=, ...) that are already described in the Data Structure part. In that case, only document information that is not already given in the Data Structure part of the Wiki.
+
 ##Testing conventions
 ##Debugging conventions
 #Language Restrictions
@@ -38,5 +55,27 @@ To ensure the safety of the code and a correct memory gestion (no memory leaks),
 If you need an actual pointer mechanism, please use some pointer facility of the standard library (such as shared_ptr or unique_ptr, depending on what you intend to do)
 
 ##No bitwise operations except && and ||
+
+Most bitwise operation (other than && and ||) are prone to errors and make code less readidable (because some programmers are not use to C and its bitwise operations). Furthermore, most of the time, there is no performance differences as the compiler optimizes it. Of course, there can be exceptions (such as | for masks), but when you can avoid it, please do.
+
+##No C-like casts
+
+There is no point in using C-like casts as you can always replace it by a C++ cast that will make what you want to do clearer : C-like casts try to do C++ casts in the following order.
+
+1.    static_cast
+2.    reinterpret_cast
+3.    const_cast
+
+##Warnings
+
+Try to avoid warnings as much as possible. Use the WARNALL option in Cmake to check for all warnings. If there is a warning that you believe should not be, ask the code manager before using #pragma to remove it.
+
+##Do not use this->
+
+Please use this-> to access to members only if you have to : it makes your code less readable.
+
+##Floating numbers
+
+Try to avoid floating numbers where you can and prefer the Fraction class. Also, do not use floating number functions on integers. For example, do not do the following code : static_cast<unsigned>(std::pow(static_cast<double>(x), 4.0))
 
 
