@@ -58,3 +58,5 @@ The simplest way to use Cmake on windows is to use the GUI interface, to do so :
 1.    Download Cmake [here](http://www.cmake.org/download/) and chose the correct download for your system.
 1.    Install Cmake, this should be fairly straightforward
 1.    Check that CMake works on your system
+
+    Need simple cmake example.
