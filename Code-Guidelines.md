@@ -78,4 +78,6 @@ Please use this-> to access to members only if you have to : it makes your code 
 
 Try to avoid floating numbers where you can and prefer the Fraction class. Also, do not use floating number functions on integers. For example, do not do the following code : `static_cast<unsigned>(std::pow(static_cast<double>(x), 4.0))`
 
+##Global and Static variables
 
+Global and static variables should not be used outside of a function, unless they are constexpr to avoid fiasco in their initialisation order
