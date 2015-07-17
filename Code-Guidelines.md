@@ -35,15 +35,15 @@ In order to have the least bugs possible, here is the order in which things shou
 
 We use Doxygen to generate automatic documentation. Here is a summary of the commands you are highly recommanded to use :
 
-*    Doxygen indications
-        *@file filename
-        *@class classname
-        *@enum enumname
-        *@typedef using A = B
-        *@def MY_DEFINE
-        *@fn R func(Arg1, Arg2)
-        *@namespace namespacename
-        *@internal
+*Doxygen indications
+    *@file filename
+    *@class classname
+    *@enum enumname
+    *@typedef using A = B
+    *@def MY_DEFINE
+    *@fn R func(Arg1, Arg2)
+    *@namespace namespacename
+    *@internal
 *    User documentation
         *@brief brief desription
         *@param Arg is ...
