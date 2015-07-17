@@ -84,6 +84,7 @@ To help you do this, here is a quick summary of the common doxygen commands we w
 *    Common functions, such as id, maxId, <<, >>, load, save, randomInstance, ... should be documented differently (I will explain this later).
 *    Do not hesitate to use @todo !
 *    Authors for files, classes, ... usually do not mean all that much as most of the work is done in the functions that have their own authors. They should represent the person in charge of the coherence of the file/class, usually the person responsible for the module.
+*    Implementation files usually do not need to be commented as functions should be short and fairly straightforward. However, if this is not the case, consider explaining what you did with non doxygen C++ style comments.
 *    Of course, you are welcome to use more commands from the doxygen documentation, but try to use those in the lists above if you can.
 
 
