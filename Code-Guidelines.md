@@ -45,21 +45,21 @@ We use Doxygen to generate automatic documentation. Here is a summary of the com
     *    @namespace namespacename
     *    @internal
 *    User documentation
-        *    @brief brief desription
-        *    @param Arg is ...
-        *    @pre precondition description
-        *    @post postcondition description
-        *    @invariant invariant description
-        *    @return description
-        *    @throws exception description
-        *    @note complementary information for the user
-        *    @warning the user should be coreful of this common/big mistake
-        *    @example
+    *    @brief brief desription
+    *    @param Arg is ...
+    *    @pre precondition description
+    *    @post postcondition description
+    *    @invariant invariant description
+    *    @return description
+    *    @throws exception description
+    *    @note complementary information for the user
+    *    @warning the user should be coreful of this common/big mistake
+    *    @example
 *    Develloper documentation
-        *    @author authorname
-        *    @todo task
-        *    @remark
-        *    @tests authorname description (if any)
+    *    @author authorname
+    *    @todo task
+    *    @remark
+    *    @tests authorname description (if any)
 Important remarks :
 
 *    Do not use @bug, use @todo correctbug instead
