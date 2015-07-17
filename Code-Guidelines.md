@@ -7,7 +7,7 @@ In order to have the least bugs possible, here is the order in which things shou
 
 1.    Creation of a new feature
 
-    If you want to create a new feature (audio input for example), please make sure you have discussed it on the mailing list and have presented what you wanted to do. If you have any non-trivial algorithms or need to use external librairies, it is important you mention it. Then, once your request has been approved my the code manager, you may move on. 
+    If you want to create a new feature (audio input for example), please make sure you have discussed it on the mailing list and have presented what you wanted to do. If you have any non-trivial algorithms or need to use external librairies, it is important you mention it. Then, once your request has been approved by the code manager, you may move on. 
 
 1.    Public interface of the feature
 
@@ -33,10 +33,10 @@ In order to have the least bugs possible, here is the order in which things shou
 ##Naming conventions
 ##Documentation conventions
 
-Your documentation should be precise and efficient. To do so, we use Doxygen which helps formatting the documentation in a efficient way. However, Doxygen is not enough and it is important that we find in your documentation enough information to :
+Your documentation should be precise and efficient. To do so, we use Doxygen which helps formatting the documentation in a efficient way. However, Doxygen is just a tool and it is important that we find in your documentation enough information to :
 *    Understand what the function does
-*    Understand when the arguments passed are valid (template types are considered arguments for this rule)
-*    Understand what the function might modify
+*    Understand when the arguments passed are valid (template types are considered as arguments for this rule)
+*    Understand what the function might modify (side effects)
 *    Understand when the function might throw an exception
 *    Know who wrote/tested this function
 
@@ -62,7 +62,7 @@ To help you do this, here is a quick summary of the common doxygen commands we w
     *    @note complementary information for the user
     *    @warning the user should be coreful of this common/big mistake
     *    @example your example
-*    Develloper documentation
+*    Developper documentation
     *    @author authorname
     *    @todo task
     *    @remark
@@ -94,12 +94,12 @@ To help you do this, here is a quick summary of the common doxygen commands we w
 #Language Restrictions
 ##No plain pointers
 
-To ensure the safety of the code and a correct memory gestion (no memory leaks), we strongly discourage the use of plain pointers. For functions that needs to modify their arguments take them by (non const) reference.
+To ensure the safety of the code and a correct memory gestion (no memory leaks), we strongly discourage the use of plain pointers. For functions that needs to modify their arguments take them by (non const) reference. Do not forget to mention side-effects in the documentation!
 If you need an actual pointer mechanism, please use some pointer facility of the standard library (such as shared_ptr or unique_ptr, depending on what you intend to do)
 
 ##No bitwise operations except && and ||
 
-Most bitwise operation (other than && and ||) are prone to errors and make code less readidable (because some programmers are not use to C and its bitwise operations). Furthermore, most of the time, there is no performance differences as the compiler optimizes it. Of course, there can be exceptions (such as | for masks), but when you can avoid it, please do.
+Most bitwise operation (other than && and ||) are prone to errors and make code less readable (because some programmers are not use to C and its bitwise operations). Furthermore, most of the time, there is no performance differences as the compiler optimizes it. Of course, there can be exceptions (such as | for masks), but when you can avoid it, please do.
 
 ##No C-like casts
 
@@ -119,7 +119,7 @@ Please use this-> to access to members only if you have to : it makes your code 
 
 ##Floating numbers
 
-Try to avoid floating numbers where you can and prefer the Fraction class. Also, do not use floating number functions on integers. For example, do not do the following code : `static_cast<unsigned>(std::pow(static_cast<double>(x), 4.0))`
+Try to avoid floating numbers where you can and prefer the Fraction class. Also, do not use floating number functions on integers. For example, do not write the following code : `static_cast<unsigned>(std::pow(static_cast<double>(x), 4.0))`
 
 ##Global and Static variables
 
