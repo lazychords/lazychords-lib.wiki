@@ -60,7 +60,9 @@ We use Doxygen to generate automatic documentation. Here is a summary of the com
     *    @todo task
     *    @remark
     *    @tests authorname description (if any)
-Important remarks :
+
+
+**Important remarks**
 
 *    Do not use @bug, use @todo correctbug instead
 *    @note and @remark do not have the same meaning, @note is for the user, @remark is more about questions regarding the implementation. As one might try to search for @remark in the code, please chose wisely.
