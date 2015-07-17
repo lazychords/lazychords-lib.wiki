@@ -7,7 +7,7 @@ In order to have the least bugs possible, here is the order in which things shou
 
 1.    Creation of a new feature
 
-    If you want to create a new feature (audio input for example), please make sure you have discussed it on the mailing list and have presented what you wanted to do. If you have any non-trivial algorithms or need to use external librairies, it is important you mention it. Then, once your request has been approved by the code manager, you may move on. 
+    If you want to create a new feature (audio input for example), please make sure you have discussed it on the [mailing list](https://gitter.im/lazychords/lazychords-lib) and have presented what you wanted to do. If you have any non-trivial algorithms or need to use external librairies, it is important you mention it. Then, once your request has been approved by the code manager, you may move on. 
 
 1.    Public interface of the feature
 
@@ -60,7 +60,7 @@ To help you do this, here is a quick summary of the common doxygen commands we w
     *    @return description
     *    @throws exception description
     *    @note complementary information for the user
-    *    @warning the user should be coreful of this common/big mistake
+    *    @warning the user should be careful of this common/big mistake
     *    @example your example
 *    Developper documentation
     *    @author authorname
