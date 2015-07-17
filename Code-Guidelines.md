@@ -33,7 +33,14 @@ In order to have the least bugs possible, here is the order in which things shou
 ##Naming conventions
 ##Documentation conventions
 
-We use Doxygen to generate automatic documentation. Here is a summary of the commands you are highly recommanded to use :
+Your documentation should be precise and efficient. To do so, we use Doxygen which helps formatting the documentation in a efficient way. However, Doxygen is not enough and it is important that we find in your documentation enough information to :
+*    Understand what the function does
+*    Understand when the arguments passed are valid (template types are considered arguments for this rule)
+*    Understand what the function might modify
+*    Understand when the function might throw an exception
+*    Know who wrote/tested this function
+
+To help you do this, here is a quick summary of the common doxygen commands we will be using. You can also go [here](http://www.stack.nl/~dimitri/doxygen/manual/commands.html) to find more commands.
 
 *    Doxygen indications
     *    @file filename
@@ -54,7 +61,7 @@ We use Doxygen to generate automatic documentation. Here is a summary of the com
     *    @throws exception description
     *    @note complementary information for the user
     *    @warning the user should be coreful of this common/big mistake
-    *    @example
+    *    @example your example
 *    Develloper documentation
     *    @author authorname
     *    @todo task
@@ -66,28 +73,19 @@ We use Doxygen to generate automatic documentation. Here is a summary of the com
 
 *    Do not use @bug, use @todo correctbug instead
 *    @note and @remark do not have the same meaning, @note is for the user, @remark is more about questions regarding the implementation. As one might try to search for @remark in the code, please chose wisely.
-*    All files containing a doxygen documentation must use have a description and use @file.
+*    All files containing a doxygen documentation must have a description and use @file.
 *    All public declarations must be documented. If something is not intended for public use, please put it in the namespace impl (except for macros...).
-*    It is important you specify exceptions. Of course, as exceptions sometime happen within a function called by your program, it is very hard to keep track of all exceptions, but you should try to document the ones that might happen. There is no need to specify that you might throw an std::bad_alloc if you are just doing one push_back on a vector for example. However, if you are accessing a file through its name, you should specify the exception your program throws in case the filename is invalid.
-*    The other of the documentation should be Doxygen indications, User documentation, Develloper documentation.
+*    Check that your documentation appears in the html doxygen documentation
+*    It is important you specify exceptions. Of course, as exceptions sometime happen within a function called by your program, it is very hard to keep track of all exceptions, but you should try to document the ones that might happen. There is no need to specify that you might throw an std::bad_alloc if you are just doing one push_back on a vector for example. However, if you are accessing a file through its name, you should specify the exception your program throws when the filename is invalid.
+*    The order of the documentation should be Doxygen indications, User documentation, Develloper documentation.
 *    Do not use @post for return values, use @return instead. Use @post if the functions modifies arguments, the class, or any other public information.
-*    There is no need to precise the invariants as a postcondition.
+*    There is no need to precise class invariants as a postcondition.
 *    If the function/class is template, the template parameter also appears in the class name/function prototype. Also, there must be a precondition explaining when the template type is valid.
 *    Common functions, such as id, maxId, <<, >>, load, save, randomInstance, ... should be documented differently (I will explain this later).
-
-It is important to have the following information in the documentation of all public functions :
-*    The author of the function (person who wrote the code)
-*    The person who tested the function
-*    A brief description of what the function does
-*    The conditions on the parameters
-*    The output
-*    The exceptions thrown
-
-Basicaly, the goal is to be able to get the preconditions and postconditions of any function just by reading the documentation. 
+*    Do not hesitate to use @todo !
+*    Of course, you are welcome to use more commands from the doxygen documentation, but try to use those in the lists above if you can.
 
 
-
-There is an exception with the common functions (id, load/save, <</>>, ==/!=, ...) that are already described in the Data Structure part. In that case, only document information that is not already given in the Data Structure part of the Wiki.
 
 ##Testing conventions
 ##Debugging conventions
