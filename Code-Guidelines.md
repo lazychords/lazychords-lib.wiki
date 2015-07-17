@@ -83,6 +83,7 @@ To help you do this, here is a quick summary of the common doxygen commands we w
 *    If the function/class is template, the template parameter also appears in the class name/function prototype. Also, there must be a precondition explaining when the template type is valid.
 *    Common functions, such as id, maxId, <<, >>, load, save, randomInstance, ... should be documented differently (I will explain this later).
 *    Do not hesitate to use @todo !
+*    Authors for files, classes, ... usually do not mean all that much as most of the work is done in the functions that have their own authors. They should represent the person in charge of the coherence of the file/class, usually the person responsible for the module.
 *    Of course, you are welcome to use more commands from the doxygen documentation, but try to use those in the lists above if you can.
 
 
