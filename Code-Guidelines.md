@@ -171,15 +171,13 @@ Learning to write exception safe code is hard. The idea behind it is that you sh
 
 To achieve basic safety, the best way is to use RAII. For memory leaks, that means using smart pointers. For example, instead of doing.
 
-<int main()>
-
     Image::Image(const std::string& filename)
     {
       data = getDataFromFile(filename); //Gets the pixels. data is a pointer to an array of pixels
       normalize(); //Something that normalizes the image for example. Assume that normalize can throw
     }
 
-And in the destructor of Image, you got delete data. Can you see the problem with the above code ? One solution is to make data a std::unique_ptr<pixel> instead of a pixel*. This correctly delete data, even when noralize throws.
+And in the destructor of Image, you got delete data. Can you see the problem with the above code ? One solution is to make data a std::unique_ptr\<pixel\> instead of a pixel*. This correctly delete data, even when noralize throws.
 
 Of course, the even better solution is just not to use new (or pointers in fact)... But sometimes, one might not be able to avoid it (same thing for locking variables in threads).
 
