@@ -152,3 +152,50 @@ Try to avoid floating numbers where you can and prefer the Fraction class. Also,
 ##Global and Static variables
 
 Global and static variables should not be used outside of a function, unless they are constexpr to avoid fiasco in their initialisation order
+
+##Exceptions and ASSERT
+
+The general rule is use the ASSERT macro to detect programming errors, use exceptions to indicate that an unpredicted event occured. In practive, this means :
+
+*    Use ASSERT to check preconditions
+*    Use ASSERT to check invariants
+*    Use exceptions to indicate that you can not do what is required of you
+
+**Exceptions should not happen frequently, especially in the part of the code where performance is an issue**. That is to say that you should never use an exception to replace a "if".
+
+**Writting exception safe code**
+
+Learning to write exception safe code is hard. The idea behind it is that you should make sure that anywhere in the function, is you exit the function (an exception is thrown), everything is still in a valid state (no memory leaks, thread locking, invariants not respected, ...) or you are really sure that no exception can be thrown at that place. This is what is called Basic safety and any C++ function should provide that safety.
+
+###Basic Safety
+
+To achieve basic safety, the best way is to use RAII. For memory leaks, that means using smart pointers. For example, instead of doing.
+
+    Image::Image(const std::string& filename)
+    {
+      data = getDataFromFile(filename); //Gets the pixels. data is a pointer to an array of pixels
+      normalize(); //Something that normalizes the image for example. Assume that normalize can throw
+    }
+
+And in the destructor of Image, you got delete data. Can you see the problem with the above code ? One solution is to make data a std::unique_ptr<pixel> instead of a pixel*. This correctly delete data, even when noralize throws.
+
+Of course, the even better solution is just not to use new (or pointers in fact)... But sometimes, one might not be able to avoid it (same thing for locking variables in threads).
+
+###Strong safety
+
+Strong safety is the idea that either the function throws and everything is back to its original state or the function succeeds. This is much harder to ensure as if we have.
+
+    void f(T& arg)
+    {
+        arg = something;
+        doSomethingThatCanThrow();
+    }
+
+f might change the value of arg when an exception is thrown. So we need to reverse what has been done to arg. 
+
+However, **if not specified by a @warning, we require all functions to provide strong safety** (if doing so has huge impact on performance, just put in the @warning whatMightBeChanged).
+
+    
+
+
+
