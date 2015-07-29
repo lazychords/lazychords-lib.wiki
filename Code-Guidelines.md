@@ -43,14 +43,14 @@ Your documentation should be precise and efficient. To do so, we use Doxygen whi
 To help you do this, here is a quick summary of the common doxygen commands we will be using. You can also go [here](http://www.stack.nl/~dimitri/doxygen/manual/commands.html) to find more commands. 
 
 *    Doxygen indications
-    *    @file filename [Use this for each header !]
-    *    @class classname [Avoid using this, normaly doxygen can find this out on its own]
-    *    @enum enumname [Avoid using this, normaly doxygen can find this out on its own]
-    *    @typedef using A = B [Avoid using this, normaly doxygen can find this out on its own]
-    *    @def MY_DEFINE [Use this for each define !]
-    *    @fn R func(Arg1, Arg2) [Avoid using this, normaly doxygen can find this out on its own]
-    *    @namespace namespacename [Avoid using this, normaly doxygen can find this out on its own]
-    *    @internal [Use this when the information should not be on the documentation]
+    *    @file filename _Use this for each header !_
+    *    @class classname _Avoid, doxygen can find this out on its own_
+    *    @enum enumname _Avoid, doxygen can find this out on its own_
+    *    @typedef using A = B _Avoid, doxygen can find this out on its own_
+    *    @def MY_DEFINE _Use this for each define !_
+    *    @fn R func(Arg1, Arg2) _Avoid, doxygen can find this out on its own_
+    *    @namespace namespacename _Avoid, doxygen can find this out on its own_
+    *    @internal _Use this when the information should not be on the documentation_
 *    User documentation
     *    @brief brief desription [Necessary]
     *    @param Arg is ... [Necessary for each parameter]
