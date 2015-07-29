@@ -163,7 +163,7 @@ The general rule is use the ASSERT macro to detect programming errors, use excep
 
 **Exceptions should not happen frequently, especially in the part of the code where performance is an issue**. That is to say that you should never use an exception to replace a "if".
 
-**Writting exception safe code**
+##Writting exception safe code
 
 Learning to write exception safe code is hard. The idea behind it is that you should make sure that anywhere in the function, is you exit the function (an exception is thrown), everything is still in a valid state (no memory leaks, thread locking, invariants not respected, ...) or you are really sure that no exception can be thrown at that place. This is what is called Basic safety and any C++ function should provide that safety.
 
@@ -171,11 +171,11 @@ Learning to write exception safe code is hard. The idea behind it is that you sh
 
 To achieve basic safety, the best way is to use RAII. For memory leaks, that means using smart pointers. For example, instead of doing.
 
-    Image::Image(const std::string& filename)
+    <Image::Image(const std::string& filename)
     {
       data = getDataFromFile(filename); //Gets the pixels. data is a pointer to an array of pixels
       normalize(); //Something that normalizes the image for example. Assume that normalize can throw
-    }
+    }>
 
 And in the destructor of Image, you got delete data. Can you see the problem with the above code ? One solution is to make data a std::unique_ptr<pixel> instead of a pixel*. This correctly delete data, even when noralize throws.
 
