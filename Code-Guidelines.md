@@ -106,12 +106,18 @@ In order to simplify the writting of documentation for common functions, the bas
 
 For all these functions, you should document them the following way.
 
-@brief Usual functionName following the @ref ConceptName "ConceptName Concept"
+@brief Usual functionName function following the @ref ConceptName "ConceptName Concept"
+
 @details The special case of your function (grammar for << and >> for example, ...)
+
 @pre if you have a precondition **that is not already specified in the concept**
+
 @whatever if it adds something that is not already specified in the concept
+
 @example If you have an example
+
 @author 
+
 @test
 
 
