@@ -56,10 +56,12 @@ To help you do this, here is a quick summary of the common doxygen commands we w
     *    @details fullDescription _When the brief description is not enough_
     *    @param Arg is ... _**Necessary** for each parameter_
     *    @pre precondition description _**Necessary** when assert checks needed_
-    *    @post postcondition description _Do not use this for return value_
+    *    @post postcondition description _Do not use this for return value_ 
     *    @invariant invariant description _**Necessary** when assert checks needed_
     *    @return description _**Necessary** for all functions returning non-void_
     *    @throws exception description _**Necessary** for exceptions that might happen_
+    *    @nothrow _Use this only if the function can not throw any exception_
+    *    @safeExcpt _Use this to indicate that the function has strong throw safety_
     *    @note information _Gives information to the user such as time/space complexity_
     *    @warning information _Informs of some dangerous/non-intuitive behavior_
     *    @example example _Use this to illustrate what you mean_
