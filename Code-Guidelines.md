@@ -40,38 +40,38 @@ Your documentation should be precise and efficient. To do so, we use Doxygen whi
 *    Understand when the function might throw an exception
 *    Know who wrote/tested this function
 
-To help you do this, here is a quick summary of the common doxygen commands we will be using. You can also go [here](http://www.stack.nl/~dimitri/doxygen/manual/commands.html) to find more commands.
+To help you do this, here is a quick summary of the common doxygen commands we will be using. You can also go [here](http://www.stack.nl/~dimitri/doxygen/manual/commands.html) to find more commands. 
 
 *    Doxygen indications
-    *    @file filename
-    *    @class classname
-    *    @enum enumname
-    *    @typedef using A = B
-    *    @def MY_DEFINE
-    *    @fn R func(Arg1, Arg2)
-    *    @namespace namespacename
-    *    @internal
+    *    @file filename [Use this for each header !]
+    *    @class classname [Avoid using this, normaly doxygen can find this out on its own]
+    *    @enum enumname [Avoid using this, normaly doxygen can find this out on its own]
+    *    @typedef using A = B [Avoid using this, normaly doxygen can find this out on its own]
+    *    @def MY_DEFINE [Use this for each define !]
+    *    @fn R func(Arg1, Arg2) [Avoid using this, normaly doxygen can find this out on its own]
+    *    @namespace namespacename [Avoid using this, normaly doxygen can find this out on its own]
+    *    @internal [Use this when the information should not be on the documentation]
 *    User documentation
-    *    @brief brief desription
-    *    @param Arg is ...
-    *    @pre precondition description
-    *    @post postcondition description
-    *    @invariant invariant description
-    *    @return description
-    *    @throws exception description
-    *    @note complementary information for the user
-    *    @warning the user should be careful of this common/big mistake
-    *    @example your example
+    *    @brief brief desription [Necessary]
+    *    @param Arg is ... [Necessary for each parameter]
+    *    @pre precondition description [Necessary if the function can fail (different from throwing an exception)]
+    *    @post postcondition description [Use this only for arguments, information for the return value figures in @return]
+    *    @invariant invariant description [Use this for all invariants of your class]
+    *    @return description [Use this for all functions returning non-void]
+    *    @throws exception description [Use this for all exceptions that might be thrown by your function particularly (no need to mention std::bad_alloc for example)
+    *    @note complementary information for the user [Use this to give additional information, for example time/space complexity]
+    *    @warning the user should be careful of this common/big mistake [Use this if your function does something not intuitive]
+    *    @example your example [Use this whenever you feel like you need to give an example of use of your function]
 *    Developper documentation
-    *    @author authorname
-    *    @todo task
-    *    @remark
-    *    @tests authorname description (if any)
+    *    @author authorname [Put this all the time]
+    *    @todo task [Use this if something is left to do]
+    *    @remark [Use this to give important remark to people testing/implementing this function]
+    *    @tests authorname @ref linkToTestCase "tests"
 
 
 **Important remarks**
 
-*    Do not use @bug, use @todo correctbug instead
+*    Do not use @bug, use @todo instead
 *    @note and @remark do not have the same meaning, @note is for the user, @remark is more about questions regarding the implementation. As one might try to search for @remark in the code, please chose wisely.
 *    All files containing a doxygen documentation must have a description and use @file.
 *    All public declarations must be documented. If something is not intended for public use, please put it in the namespace impl (except for macros...).
