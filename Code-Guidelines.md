@@ -52,12 +52,13 @@ To help you do this, here is a quick summary of the common doxygen commands we w
     *    @namespace namespacename _**Avoid**, doxygen can find this out on its own_
     *    @internal _Use this when the information should not be on the documentation_
 *    User documentation
-    *    @brief brief desription _**Necessary**_
+    *    @brief briefDesription _**Necessary**_
+    *    @details fullDescription _When the brief description is not enough_
     *    @param Arg is ... _**Necessary** for each parameter_
     *    @pre precondition description _**Necessary** when assert checks needed_
     *    @post postcondition description _Do not use this for return value_
     *    @invariant invariant description _**Necessary** when assert checks needed_
-    *    @return description _**Necessary** this for all functions returning non-void_
+    *    @return description _**Necessary** for all functions returning non-void_
     *    @throws exception description _**Necessary** for exceptions that might happen_
     *    @note information _Gives information to the user such as time/space complexity_
     *    @warning information _Informs of some dangerous/non-intuitive behavior_
@@ -87,6 +88,31 @@ To help you do this, here is a quick summary of the common doxygen commands we w
 *    Implementation files usually do not need to be commented as functions should be short and fairly straightforward. However, if this is not the case, consider explaining what you did with non doxygen C++ style comments.
 *    Of course, you are welcome to use more commands from the doxygen documentation, but try to use those in the lists above if you can.
 
+**The special case of usual functions**
+
+In order to simplify the writting of documentation for common functions, the basic properties of the following functions have already been written.
+
+*    void C::check() const _In ConceptCheck_
+*    bool C::operator==(const C& other) const _In ConceptEquality_
+*    bool C::operator!=(const C& other) const _In ConceptEquality_
+*    static C  C::randomInstance() _In ConceptRandomInstance_
+*    static C C::load(std::istream&) _In ConceptSerialize_
+*    void C::save(std::ostreal&) const _In ConceptSerialize_
+*    static unsigned C::maxId() _In ConceptId_
+*    static C C::fromId(unsigned) _In ConceptId_
+*    unsigned C::id() const _In ConceptId_
+*    operator<< _In ConceptPrint_
+*    operator>> _In ConceptRead_
+
+For all these functions, you should document them the following way.
+
+@brief Usual functionName following the @ref ConceptName "ConceptName Concept"
+@details The special case of your function (grammar for << and >> for example, ...)
+@pre if you have a precondition **that is not already specified in the concept**
+@whatever if it adds something that is not already specified in the concept
+@example If you have an example
+@author 
+@test
 
 
 ##Testing conventions
