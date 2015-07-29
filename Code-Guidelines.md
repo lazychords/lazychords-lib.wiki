@@ -65,6 +65,7 @@ To help you do this, here is a quick summary of the common doxygen commands we w
     *    @note information _Gives information to the user such as time/space complexity_
     *    @warning information _Informs of some dangerous/non-intuitive behavior_
     *    @example example _Use this to illustrate what you mean_
+    *    @property property _Use this to indicate special interactions with other functions_
 *    Developper documentation
     *    @author authorname _**Necessary**_
     *    @todo task _Use this as much as you can_
