@@ -44,29 +44,29 @@ To help you do this, here is a quick summary of the common doxygen commands we w
 
 *    Doxygen indications
     *    @file filename _Use this for each header !_
-    *    @class classname _Avoid, doxygen can find this out on its own_
-    *    @enum enumname _Avoid, doxygen can find this out on its own_
-    *    @typedef using A = B _Avoid, doxygen can find this out on its own_
+    *    @class classname _**Avoid**, doxygen can find this out on its own_
+    *    @enum enumname _**Avoid**, doxygen can find this out on its own_
+    *    @typedef using A = B _**Avoid**, doxygen can find this out on its own_
     *    @def MY_DEFINE _Use this for each define !_
-    *    @fn R func(Arg1, Arg2) _Avoid, doxygen can find this out on its own_
-    *    @namespace namespacename _Avoid, doxygen can find this out on its own_
+    *    @fn R func(Arg1, Arg2) _**Avoid**, doxygen can find this out on its own_
+    *    @namespace namespacename _**Avoid**, doxygen can find this out on its own_
     *    @internal _Use this when the information should not be on the documentation_
 *    User documentation
-    *    @brief brief desription [Necessary]
-    *    @param Arg is ... [Necessary for each parameter]
-    *    @pre precondition description [Necessary if the function can fail (different from throwing an exception)]
-    *    @post postcondition description [Use this only for arguments, information for the return value figures in @return]
-    *    @invariant invariant description [Use this for all invariants of your class]
-    *    @return description [Use this for all functions returning non-void]
-    *    @throws exception description [Use this for all exceptions that might be thrown by your function particularly (no need to mention std::bad_alloc for example)
-    *    @note complementary information for the user [Use this to give additional information, for example time/space complexity]
-    *    @warning the user should be careful of this common/big mistake [Use this if your function does something not intuitive]
-    *    @example your example [Use this whenever you feel like you need to give an example of use of your function]
+    *    @brief brief desription _**Necessary**_
+    *    @param Arg is ... _**Necessary** for each parameter_
+    *    @pre precondition description _**Necessary** when assert checks needed_
+    *    @post postcondition description _Do not use this for return value_
+    *    @invariant invariant description _**Necessary** when assert checks needed_
+    *    @return description _**Necessary** this for all functions returning non-void_
+    *    @throws exception description _**Necessary** for exceptions that might happen_
+    *    @note information _Gives information to the user such as time/space complexity_
+    *    @warning information _Informs of some dangerous/non-intuitive behavior_
+    *    @example example _Use this to illustrate what you mean_
 *    Developper documentation
-    *    @author authorname [Put this all the time]
-    *    @todo task [Use this if something is left to do]
-    *    @remark [Use this to give important remark to people testing/implementing this function]
-    *    @tests authorname @ref linkToTestCase "tests"
+    *    @author authorname _**Necessary**_
+    *    @todo task _Use this as much as you can_
+    *    @remark information _Gives information to devellopers about implementation_
+    *    @tests authorname @ref linkToTestCase "tests" _**Necessary when tests have been written**_
 
 
 **Important remarks**
