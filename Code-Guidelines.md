@@ -165,7 +165,7 @@ The general rule is use the ASSERT macro to detect programming errors, use excep
 
 ##Writting exception safe code
 
-Learning to write exception safe code is hard. The idea behind it is that you should make sure that anywhere in the function, is you exit the function (an exception is thrown), everything is still in a valid state (no memory leaks, thread locking, invariants not respected, ...) or you are really sure that no exception can be thrown at that place. This is what is called Basic safety and any C++ function should provide that safety.
+Learning to write exception safe code is hard. The idea behind it is that you should make sure that anywhere in the function, is you exit the function (an exception is thrown), everything is still in a valid state (no memory leaks, thread locking, invariants not respected, ...) or you are really sure that no exception can be thrown at that place. This is what is called Basic safety and any C++ function should provide that safety. More information on concepts & techniques to deal with exceptions can be found [here](http://www.stroustrup.com/except.pdf)
 
 ###Basic Safety
 
