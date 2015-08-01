@@ -47,7 +47,7 @@ To help you do this, here is a quick summary of the common doxygen commands we w
     *    @class classname _**Avoid**, doxygen can find this out on its own_
     *    @enum enumname _**Avoid**, doxygen can find this out on its own_
     *    @typedef using A = B _**Avoid**, doxygen can find this out on its own_
-    *    @def MY_DEFINE _Use this for each define !_
+    *    @def MY_DEFINE _**Avoid**, doxygen can find this out on its own_
     *    @fn R func(Arg1, Arg2) _**Avoid**, doxygen can find this out on its own_
     *    @namespace namespacename _**Avoid**, doxygen can find this out on its own_
     *    @internal _Use this when the information should not be on the documentation_
