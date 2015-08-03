@@ -67,8 +67,8 @@ To help you do this, here is a quick summary of the common doxygen commands we w
     *    @property property _Use this to indicate special interactions with other functions_
 *    Developper documentation
     *    @author authorname _**Necessary**_
-    *    @todo task _Use this as much as you can_
-    *    @remark information _Gives information to devellopers about implementation_
+    *    @todo task _Do not hesitate to use this_
+    *    @remark information _Gives information to developpers about implementation_
     *    @tests authorname @ref linkToTestCase "tests" _**Necessary when tests have been written**_
 
 
@@ -155,11 +155,11 @@ Global and static variables should not be used outside of a function, unless the
 
 ##Exceptions and ASSERT
 
-The general rule is use the ASSERT macro to detect programming errors, use exceptions to indicate that an unpredicted event occured. In practive, this means :
+The general rule is to use the ASSERT macro to detect programming errors, use exceptions to indicate that an unpredicted event occured. In practice, this means :
 
 *    Use ASSERT to check preconditions
 *    Use ASSERT to check invariants
-*    Use exceptions to indicate that you can not do what is required of you
+*    Use exceptions to indicate that you can not do what you're asked to
 
 **Exceptions should not happen frequently, especially in the part of the code where performance is an issue**. That is to say that you should never use an exception to replace a "if".
 
@@ -177,13 +177,13 @@ To achieve basic safety, the best way is to use RAII. For memory leaks, that mea
       normalize(); //Something that normalizes the image for example. Assume that normalize can throw
     }
 
-And in the destructor of Image, you got delete data. Can you see the problem with the above code ? One solution is to make data a std::unique_ptr\<pixel\> instead of a pixel*. This correctly delete data, even when noralize throws.
+And in the destructor of Image, you got delete data. Can you see the problem with the above code ? One solution is to make data a `std::unique_ptr<pixel>` instead of a `pixel*`. This correctly delete data, even when `normalize` throws.
 
 Of course, the even better solution is just not to use new (or pointers in fact)... But sometimes, one might not be able to avoid it (same thing for locking variables in threads).
 
 ###Strong safety
 
-Strong safety is the idea that either the function throws and everything is back to its original state or the function succeeds. This is much harder to ensure as if we have.
+Strong safety is the idea that either the function throws and everything is back to its original state or the function succeeds. This is much harder to ensure. In the following example:
 
     void f(T& arg)
     {
@@ -191,7 +191,7 @@ Strong safety is the idea that either the function throws and everything is back
         doSomethingThatCanThrow();
     }
 
-f might change the value of arg when an exception is thrown. So we need to reverse what has been done to arg. 
+`f` might change the value of `arg` when an exception is thrown. So we need to reverse what has been done to `arg`. 
 
 However, **if not specified by a @warning, we require all functions to provide strong safety** (if doing so has huge impact on performance, just put in the @warning whatMightBeChanged).
 
